@@ -17,15 +17,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Pre-select plan when clicking Pricing CTA buttons
-  const planSelect = document.getElementById("planType");
-  document.querySelectorAll("[data-plan]").forEach((btn) => {
+  // 2. Auto-fill Candidate & Role when clicking a Talent Story CTA
+  const candidateInput = document.getElementById("candidateInterest");
+  const roleSelect = document.getElementById("roleType");
+
+  document.querySelectorAll("[data-candidate]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const plan = btn.getAttribute("data-plan");
-      if (planSelect && plan) {
-        for (const option of planSelect.options) {
-          if (option.value === plan) {
-            planSelect.value = plan;
+      const candidate = btn.getAttribute("data-candidate");
+      const role = btn.getAttribute("data-role");
+
+      if (candidateInput && candidate) {
+        candidateInput.value = candidate;
+      }
+      if (roleSelect && role) {
+        for (const option of roleSelect.options) {
+          if (option.value === role) {
+            roleSelect.value = role;
             break;
           }
         }
@@ -40,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const answer = item.querySelector(".faq-answer");
       const isOpen = item.classList.contains("open");
 
-      // Close others
       document.querySelectorAll(".faq-item.open").forEach((openItem) => {
         openItem.classList.remove("open");
         openItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
@@ -80,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
           });
 
           if (res.ok) {
-            formStatus.textContent = "Thank you! We received your request and will send vetted profiles within 48 hours.";
+            formStatus.textContent = "Thank you! We received your inquiry and will share vetted profiles and rates within 24–48 hours.";
             formStatus.classList.add("success");
             hireForm.reset();
           } else {
@@ -91,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
           formStatus.classList.add("error");
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Request Vetted Profiles";
+          submitBtn.textContent = "Request Profiles & Rates";
         }
       } else {
         // Fallback: open pre-filled email to hello@parvaztalent.com
@@ -100,17 +106,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const email = formData.get("email") || "";
         const phone = formData.get("phone") || "";
         const role = formData.get("role") || "";
-        const plan = formData.get("plan") || "";
+        const engagement = formData.get("engagement") || "";
+        const candidate = formData.get("candidate") || "Best available match";
         const details = formData.get("details") || "";
 
-        const subject = encodeURIComponent(`Talent Request: ${role} (${business})`);
+        const subject = encodeURIComponent(`Talent Inquiry: ${role} (${business})`);
         const body = encodeURIComponent(
           `Name: ${name}
 Business: ${business}
 Email: ${email}
 WhatsApp/Phone: ${phone}
 Role Needed: ${role}
-Preferred Plan: ${plan}
+Engagement: ${engagement}
+Candidate of Interest: ${candidate}
 
 Details:
 ${details}`
